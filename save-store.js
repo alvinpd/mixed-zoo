@@ -3,6 +3,7 @@
 
 export const SAVE_KEY = 'mixed-zoo.save';
 export const BACKUP_KEY = 'mixed-zoo.save.unreadable';
+export const OLD_KEY = 'mixed-zoo.save.before-update';
 
 export function createSaveStore(getStorage, { delay = 400, setTimer = setTimeout, clearTimer = clearTimeout } = {}) {
   let pending = null;
@@ -37,5 +38,7 @@ export function createSaveStore(getStorage, { delay = 400, setTimer = setTimeout
     flush,
     // A save this build cannot read is set aside before the new zoo replaces it
     keepBackup: (text) => attempt((s) => s.setItem(BACKUP_KEY, text)),
+    // A save from an older game stays as it was, beside the one moved into the new game
+    keepOld: (text) => attempt((s) => s.setItem(OLD_KEY, text)),
   };
 }

@@ -38,6 +38,7 @@ const game = new rive.Rive({
   layout: layoutForScreen(),
   autoplay: false, // the save goes in before the first frame, so nothing can be tapped too early
   autoBind: true,
+  enableMultiTouch: true, // two fingers zoom the zoo map
   onLoadError: (e) => fail(e?.data ?? e),
   onLoad: start,
 });
@@ -50,12 +51,24 @@ function start() {
   if (!saveData || !loadData || !loadStatus) return fail('the .riv has no save bridge');
 
   const stored = store.read();
-  loadData.value = stored;
-
-  loadStatus.on(() => {
-    if (loadStatus.value === 'corrupt' || loadStatus.value === 'newer') store.keepBackup(stored);
+  // The game can answer the load at once or a few frames later, and the event is not sent for
+  // an answer given at once. So look at the answer itself, and always before a save is written.
+  let kept = false;
+  const keepStored = () => {
+    if (kept || stored === '') return;
+    const status = loadStatus.value;
+    if (status === 'corrupt' || status === 'newer') store.keepBackup(stored);
+    else if (status === 'migrated') store.keepOld(stored);
+    else if (status !== 'ok') return;
+    kept = true;
+  };
+  loadStatus.on(keepStored);
+  saveData.on(() => {
+    keepStored();
+    store.queue(saveData.value);
   });
-  saveData.on(() => store.queue(saveData.value));
+  loadData.value = stored;
+  keepStored();
 
   // Phones often kill a page without warning, so write whatever is waiting when it is hidden
   const saveNow = () => store.flush();
