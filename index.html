@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mixed Zoo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A5F">
+<!-- Everything is served from this folder. No analytics, no third-party requests. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; media-src 'self' data: blob:">
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1E3A5F; }
+  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
+  #zoo { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  #cover { position: fixed; inset: 0; display: grid; place-items: center; background: #6CC6FF; font: 800 24px system-ui, sans-serif; color: #1E3A5F; text-align: center; transition: opacity .25s; }
+  #cover.gone { opacity: 0; pointer-events: none; }
+  #paw { font-size: 72px; animation: hop .7s infinite alternate ease-in-out; }
+  @keyframes hop { to { transform: translateY(-16px); } }
+  #again { display: none; font-size: 56px; width: 112px; height: 112px; border: 5px solid #fff; border-radius: 56px; background: #26BA5C; color: #fff; }
+  #cover.failed #paw { display: none; }
+  #cover.failed #again { display: block; }
+</style>
+</head>
+<body>
+<canvas id="zoo" aria-label="Mixed Zoo game"></canvas>
+<div id="cover"><div id="paw" role="img" aria-label="Loading">🐾</div><button id="again" aria-label="Try again">↻</button></div>
+<script src="rive.js"></script>
+<script type="module" src="shell.js"></script>
+</body>
+</html>
