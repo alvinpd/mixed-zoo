@@ -1,5 +1,6 @@
 /* global rive */
 import { createSaveStore } from './save-store.js';
+import { keepKeyboardDown } from './no-keyboard.js';
 
 const canvas = document.getElementById('zoo');
 const cover = document.getElementById('cover');
@@ -29,6 +30,9 @@ function fail(reason) {
   cover.classList.add('failed');
 }
 document.getElementById('again').addEventListener('click', () => location.reload());
+
+// The runtime puts its input beside the canvas, so watch before it starts
+keepKeyboardDown(canvas.parentElement);
 
 const game = new rive.Rive({
   src: 'mixed-zoo.riv',
