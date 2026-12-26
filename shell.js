@@ -48,6 +48,7 @@ function start() {
   const saveData = vm?.string('saveData');
   const loadData = vm?.string('loadData');
   const loadStatus = vm?.string('loadStatus');
+  const pageHidden = vm?.boolean('pageHidden');
   if (!saveData || !loadData || !loadStatus) return fail('the .riv has no save bridge');
 
   const stored = store.read();
@@ -70,10 +71,51 @@ function start() {
   loadData.value = stored;
   keepStored();
 
-  // Phones often kill a page without warning, so write whatever is waiting when it is hidden
+  // Phones often kill a page without warning, so write whatever is waiting when it is hidden.
+  // Also suspend/resume Rive audio cleanly when the tab is hidden and shown again.
   const saveNow = () => store.flush();
-  window.addEventListener('pagehide', saveNow);
-  document.addEventListener('visibilitychange', () => document.hidden && saveNow());
+  const suspendedContexts = new Set();
+  const syncAudioVisibility = (hidden) => {
+    if (pageHidden) pageHidden.value = hidden;
+    game.volume = hidden ? 0 : 1;
+    const devices = window.miniaudio?.devices;
+    if (!Array.isArray(devices)) return;
+    if (hidden) {
+      for (const dev of devices) {
+        const ctx = dev?.L;
+        if (ctx && ctx.state === 'running' && typeof ctx.suspend === 'function') {
+          suspendedContexts.add(ctx);
+          ctx.suspend().catch(() => {});
+        }
+      }
+    } else {
+      for (const ctx of suspendedContexts) {
+        if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+          ctx.resume().catch(() => {});
+        }
+      }
+      suspendedContexts.clear();
+    }
+  };
+  window.addEventListener('pagehide', () => {
+    saveNow();
+    syncAudioVisibility(true);
+  });
+  window.addEventListener('pageshow', () => syncAudioVisibility(document.hidden));
+  // A phone may refuse to resume sound by itself after the tab was away, or when the audio device
+  // was made outside a tap: the next tap wakes it
+  const wakeAudio = () => {
+    if (document.hidden) return;
+    for (const dev of window.miniaudio?.devices ?? []) {
+      const ctx = dev?.L;
+      if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume?.().catch(() => {});
+    }
+  };
+  for (const type of ['pointerup', 'touchend', 'click']) document.addEventListener(type, wakeAudio, { capture: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) saveNow();
+    syncAudioVisibility(document.hidden);
+  }, { capture: true });
 
   const refit = () => {
     game.layout = layoutForScreen();
