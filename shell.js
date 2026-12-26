@@ -1,10 +1,21 @@
 /* global rive */
 import { createSaveStore } from './save-store.js';
 import { keepKeyboardDown } from './no-keyboard.js';
+import { PREVIEW_KEYS, STARTER_SAVE, isPreview } from './preview.js';
 
 const canvas = document.getElementById('zoo');
 const cover = document.getElementById('cover');
-const store = createSaveStore(() => window.localStorage);
+const preview = isPreview(location.search);
+const store = createSaveStore(() => window.localStorage, preview ? { keys: PREVIEW_KEYS, starter: STARTER_SAVE } : {});
+
+if (preview) {
+  // A bar of its own above the game, so it can never cover a game button
+  document.body.classList.add('preview');
+  document.getElementById('over').addEventListener('click', () => {
+    store.clear();
+    location.reload();
+  });
+}
 
 // Serve the runtime from this folder instead of the CDN defaults
 rive.RuntimeLoader.setWasmUrl('rive.wasm');
