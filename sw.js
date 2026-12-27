@@ -1,4 +1,4 @@
-const VERSION = 'ef03fce60527e41f';
+const VERSION = 'ec744272333bf3eb';
 const FILES = {
   "icons/apple-touch-icon.png": "sha256-+dAb/gIL8CDtDIh5qRBm46e78EGYFKCrmSrmdZv3IzI=",
   "icons/icon-192.png": "sha256-U4DsZQpvja/30USpqHX9kca9DJjAJbjqj0Ny9TZxYzU=",
@@ -6,9 +6,9 @@ const FILES = {
   "icons/icon-maskable-512.png": "sha256-1WdtViRBCtoZ+iL7nFCu5/MXU4ivXqnrTKkxkuKkOiU=",
   "index.html": "sha256-kS/TC6AFEpAa49Ew8bftOjB0ymktZIwsaxz5MqfL4i0=",
   "manifest.webmanifest": "sha256-QUnihqAjc68B5CgiVW7JIe2FaHjNkq972Bm1CvvFHoM=",
-  "mixed-zoo.riv": "sha256-jDJgyNQNTVCRCOpFroyFFNpvuDI7M4LH6uwzd02NmRM=",
+  "mixed-zoo.riv": "sha256-iRW5D3zi8M3G8d87bBExh0nBAZMXkPOIRK7km/7ccHU=",
   "no-keyboard.js": "sha256-PSqsHB9HY4+RnBMM9KP2WaqO51YqoW4nuXmuW+FLNpk=",
-  "preview.js": "sha256-Np2CBr2MA/b9zrBqEdjnHoBfVNjHdZkcVNmC1w+u6uI=",
+  "preview.js": "sha256-9pDqXVyY/QyyhFWwpod/4OEurKHHuZ+d0Ek72VOKePo=",
   "rive.js": "sha256-hzEFYu3u7nMz9ZVuWO2KtI+7Z65CFw8xXWXqi+GEOWU=",
   "rive.wasm": "sha256-yTQTZIRWk/yQedtsx4Kd+Me4/d4CFT9iMo3UEUw5VRA=",
   "rive_fallback.wasm": "sha256-dKKFgWDhFU8Z8bY3vJEcpWfY4JznQH95cprgN1iPTLs=",
