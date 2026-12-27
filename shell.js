@@ -142,4 +142,6 @@ function start() {
 
   game.play('MainStateMachine');
   cover.classList.add('gone');
+  // Keep a copy for playing offline, once the game is running so the download never holds it up
+  navigator.serviceWorker?.register('sw.js').catch((e) => console.warn('No offline copy:', e));
 }
