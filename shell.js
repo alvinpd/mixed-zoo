@@ -1,12 +1,12 @@
 /* global rive */
 import { createSaveStore } from './save-store.js';
 import { keepKeyboardDown } from './no-keyboard.js';
-import { PREVIEW_KEYS, STARTER_SAVE, isPreview } from './preview.js';
+import { previewFor } from './preview.js';
 
 const canvas = document.getElementById('zoo');
 const cover = document.getElementById('cover');
-const preview = isPreview(location.search);
-const store = createSaveStore(() => window.localStorage, preview ? { keys: PREVIEW_KEYS, starter: STARTER_SAVE } : {});
+const preview = previewFor(location.search);
+const store = createSaveStore(() => window.localStorage, preview ?? {});
 
 if (preview) {
   // A bar of its own above the game, so it can never cover a game button

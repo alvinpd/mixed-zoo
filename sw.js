@@ -1,4 +1,4 @@
-const VERSION = '4f7905a115fca0f3';
+const VERSION = '04f32d8c2da03b67';
 const FILES = {
   "icons/apple-touch-icon.png": "sha256-+dAb/gIL8CDtDIh5qRBm46e78EGYFKCrmSrmdZv3IzI=",
   "icons/icon-192.png": "sha256-U4DsZQpvja/30USpqHX9kca9DJjAJbjqj0Ny9TZxYzU=",
@@ -6,14 +6,14 @@ const FILES = {
   "icons/icon-maskable-512.png": "sha256-1WdtViRBCtoZ+iL7nFCu5/MXU4ivXqnrTKkxkuKkOiU=",
   "index.html": "sha256-kS/TC6AFEpAa49Ew8bftOjB0ymktZIwsaxz5MqfL4i0=",
   "manifest.webmanifest": "sha256-QUnihqAjc68B5CgiVW7JIe2FaHjNkq972Bm1CvvFHoM=",
-  "mixed-zoo.riv": "sha256-Galv9jKa1IsHFtS7gBqJl6hHuz/HDcVZNDoqBnUQBFM=",
+  "mixed-zoo.riv": "sha256-nNbDwKonw/nRoxIOalx3+94aDa6EJa9wHmmsf4Jmg5o=",
   "no-keyboard.js": "sha256-PSqsHB9HY4+RnBMM9KP2WaqO51YqoW4nuXmuW+FLNpk=",
-  "preview.js": "sha256-9pDqXVyY/QyyhFWwpod/4OEurKHHuZ+d0Ek72VOKePo=",
+  "preview.js": "sha256-C52pPeQE9cac7NFUI9j/wX7jWYp9RmUVpJ7my/d8mzI=",
   "rive.js": "sha256-hzEFYu3u7nMz9ZVuWO2KtI+7Z65CFw8xXWXqi+GEOWU=",
   "rive.wasm": "sha256-yTQTZIRWk/yQedtsx4Kd+Me4/d4CFT9iMo3UEUw5VRA=",
   "rive_fallback.wasm": "sha256-dKKFgWDhFU8Z8bY3vJEcpWfY4JznQH95cprgN1iPTLs=",
   "save-store.js": "sha256-yvoOmtVagKMGS+yVihKPqIFCdMiX7HnjKOYBBmwpsoI=",
-  "shell.js": "sha256-CziFl0U2aVyQvAviMjLyw6IeUtJTXCc7DFNhL8/qUQQ="
+  "shell.js": "sha256-PiYIhc5zzXnfYMHOs2NH6sZYTNhZ6k9TwI6r/k6mfww="
 };
 // The offline copy of the game. build.mjs puts VERSION and FILES (path -> sha256) above this code.
 // One version is one cache, so old and new files are never mixed. A new version waits until the game
