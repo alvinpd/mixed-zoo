@@ -1,4 +1,4 @@
-const VERSION = '04f32d8c2da03b67';
+const VERSION = 'f4aff8ea0f16366c';
 const FILES = {
   "icons/apple-touch-icon.png": "sha256-+dAb/gIL8CDtDIh5qRBm46e78EGYFKCrmSrmdZv3IzI=",
   "icons/icon-192.png": "sha256-U4DsZQpvja/30USpqHX9kca9DJjAJbjqj0Ny9TZxYzU=",
@@ -6,7 +6,7 @@ const FILES = {
   "icons/icon-maskable-512.png": "sha256-1WdtViRBCtoZ+iL7nFCu5/MXU4ivXqnrTKkxkuKkOiU=",
   "index.html": "sha256-kS/TC6AFEpAa49Ew8bftOjB0ymktZIwsaxz5MqfL4i0=",
   "manifest.webmanifest": "sha256-QUnihqAjc68B5CgiVW7JIe2FaHjNkq972Bm1CvvFHoM=",
-  "mixed-zoo.riv": "sha256-nNbDwKonw/nRoxIOalx3+94aDa6EJa9wHmmsf4Jmg5o=",
+  "mixed-zoo.riv": "sha256-jgDsk4mF6HBnQiyHYC1/5IAI8fdSjLTpyVFtO+cmiDo=",
   "no-keyboard.js": "sha256-PSqsHB9HY4+RnBMM9KP2WaqO51YqoW4nuXmuW+FLNpk=",
   "preview.js": "sha256-C52pPeQE9cac7NFUI9j/wX7jWYp9RmUVpJ7my/d8mzI=",
   "rive.js": "sha256-hzEFYu3u7nMz9ZVuWO2KtI+7Z65CFw8xXWXqi+GEOWU=",
